@@ -220,12 +220,27 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
  .mpanel a.nl:hover::after,.mpanel a.nl:active::after{animation:destelloCaja .7s ease}
 }
 @keyframes menuPanelIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+/* === Anti-salto de scroll en móvil (13-dic-2026) ===
+   1) Medios con espacio reservado: sin esto, cada imagen/video lazy
+      expandía la página al cargar (medido: +689px) y la vista caía.
+   2) Sin escala :hover en pantallas táctiles: el toque para bajar
+      disparaba el "balón" de las tarjetas. El destello y los colores
+      se quedan; en PC todo sigue igual. */
+.shot img,.split img.ph{height:auto;background:#0b1622}
+.demobox video{aspect-ratio:16/9;height:auto}
+#video video{aspect-ratio:9/16;height:auto}
+@media(hover:none) and (pointer:coarse){
+ .card:hover,.wcard:hover,.step:hover,.shot:hover,details:hover,details[open],.badge:hover,.chip:hover,nav a.nl:hover,.langbtn:hover,.btn:hover,.cinfo a:hover,.flagtitle:hover{transform:none}
+ .card:hover .ic,.wcard:hover .ic{transform:none}
+ input:focus,textarea:focus,select:focus{transform:none}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap hbar">
-  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
+  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
   <a class="logo" href="index.html">SYL<span>UX</span><small data-en="SOFTWARE · APPS · WEBSITES" data-es="SOFTWARE · APPS · PÁGINAS WEB">SOFTWARE · APPS · WEBSITES</small></a>
   <nav>
    <a class="nl" href="index.html#services" data-en="Services" data-es="Servicios">Services</a>

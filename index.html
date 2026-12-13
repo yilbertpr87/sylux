@@ -253,12 +253,27 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
  .mpanel a.nl:hover::after,.mpanel a.nl:active::after{animation:destelloCaja .7s ease}
 }
 @keyframes menuPanelIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+
+/* === Anti-salto de scroll en móvil (13-dic-2026) ===
+   1) Medios con espacio reservado: sin esto, cada imagen/video lazy
+      expandía la página al cargar (medido: +689px) y la vista caía.
+   2) Sin escala :hover en pantallas táctiles: el toque para bajar
+      disparaba el "balón" de las tarjetas. El destello y los colores
+      se quedan; en PC todo sigue igual. */
+.shot img,.split img.ph{height:auto;background:#0b1622}
+.demobox video{aspect-ratio:16/9;height:auto}
+#video video{aspect-ratio:9/16;height:auto}
+@media(hover:none) and (pointer:coarse){
+ .card:hover,.wcard:hover,.step:hover,.shot:hover,details:hover,details[open],.badge:hover,.chip:hover,nav a.nl:hover,.langbtn:hover,.btn:hover,.cinfo a:hover,.flagtitle:hover{transform:none}
+ .card:hover .ic,.wcard:hover .ic{transform:none}
+ input:focus,textarea:focus,select:focus{transform:none}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap hbar">
-  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
+  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
   <a class="logo" href="#">SYL<span>UX</span><small data-en="SOFTWARE · APPS · WEBSITES" data-es="SOFTWARE · APPS · PÁGINAS WEB">SOFTWARE · APPS · WEBSITES</small></a>
   <nav>
    <a class="nl" href="#services" data-en="Services" data-es="Servicios">Services</a>
@@ -280,7 +295,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 
 <div class="hero">
  <div class="wrap">
-  <div class="logofx"><img class="herologo" src="img/logo.png" alt="SYLUX LLC — software company in Miami logo"><span class="shine" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><span class="osq"><span class="oring"></span><span class="ospin"><span class="odot"></span></span><span class="ospin d2"><span class="odot"></span></span></span></span></div>
+  <div class="logofx"><img class="herologo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC — software company in Miami logo"><span class="shine" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><span class="osq"><span class="oring"></span><span class="ospin"><span class="odot"></span></span><span class="ospin d2"><span class="odot"></span></span></span></span></div>
   <h1 data-en="Software That Moves Your Business Forward" data-es="Software que hace avanzar tu negocio">Software That Moves <em>Your Business</em> Forward</h1>
   <p class="sub" data-en="SYLUX LLC is a Miami software company. We build custom software, apps and websites for local businesses — accounting, employee tracking, appointment booking and social media — and we created SYLUX, the AI access-control system for condominiums." data-es="SYLUX LLC es una compañía de software de Miami. Creamos software a medida, aplicaciones y páginas web para negocios locales — contabilidad, control de empleados, agendas de citas y redes sociales — y creamos SYLUX, el sistema de control de acceso con IA para condominios.">SYLUX LLC is a Miami software company. We build custom software, apps and websites for local businesses — accounting, employee tracking, appointment booking and social media — and we created SYLUX, the AI access-control system for condominiums.</p>
   <p style="text-align:center;font-size:clamp(19px,2.6vw,26px);font-weight:800;color:var(--gold);margin:20px auto 2px;max-width:840px;line-height:1.35" data-en="“If you can imagine it, I build it for you. Your imagination is the limit.”" data-es="«Si tú lo imaginas, yo lo creo para ti. Tu imaginación es el límite.»">“If you can imagine it, I build it for you. Your imagination is the limit.”</p>
@@ -402,7 +417,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
    <div class="step"><span class="n">3</span><h3 data-en="Everything on record" data-es="Todo queda registrado">Everything on record</h3><p data-en="Every entry is saved with its photo, date and time. If the board ever needs to know who entered and when, the answer is one search away." data-es="Cada entrada se guarda con su foto, fecha y hora. Si la junta alguna vez necesita saber quién entró y cuándo, la respuesta está a una búsqueda de distancia.">Every entry is saved with its photo, date and time. If the board ever needs to know who entered and when, the answer is one search away.</p></div>
   </div>
   <figure class="shot" style="margin-top:26px">
-   <img src="img/panel-guardia-v2.jpg" alt="SYLUX guard panel — AI access control dashboard for condominiums, live cameras and recent entry events" loading="lazy">
+   <img src="img/panel-guardia-v2.jpg" width="1222" height="390" alt="SYLUX guard panel — AI access control dashboard for condominiums, live cameras and recent entry events" loading="lazy">
    <div class="chips"><span class="chip" data-en="📹 Live cameras" data-es="📹 Cámaras en vivo">📹 Live cameras</span><span class="chip" data-en="⚡ Instant recognition cards" data-es="⚡ Tarjetas de reconocimiento instantáneas">⚡ Instant recognition cards</span><span class="chip" data-en="📸 Photo log of every entry" data-es="📸 Registro con foto de cada entrada">📸 Photo log of every entry</span></div>
    <figcaption data-en="The SYLUX guard panel: live cameras, instant recognition cards and a complete log of recent entries. Interface available in English and Spanish." data-es="El panel del guardia de SYLUX: cámaras en vivo, tarjetas de reconocimiento instantáneas y registro completo de entradas recientes. Interfaz disponible en inglés y español.">The SYLUX guard panel: live cameras, instant recognition cards and a complete log of recent entries. Interface available in English and Spanish.</figcaption>
   </figure>
@@ -456,8 +471,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
    </ul>
   </div>
   <div>
-   <img class="ph" src="img/face.webp" alt="AI face recognition at a condominium gate in Miami — SYLUX access control" loading="lazy" style="margin-bottom:18px">
-   <img class="ph" src="img/plate.webp" alt="Automatic license plate recognition for gated communities in Florida — SYLUX" loading="lazy">
+   <img class="ph" src="img/face.webp" width="2048" height="1152" alt="AI face recognition at a condominium gate in Miami — SYLUX access control" loading="lazy" style="margin-bottom:18px">
+   <img class="ph" src="img/plate.webp" width="2048" height="1152" alt="Automatic license plate recognition for gated communities in Florida — SYLUX" loading="lazy">
   </div>
  </div>
 </section>
