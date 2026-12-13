@@ -188,6 +188,38 @@ nav a.nl:hover::after,nav a.nl:focus-visible::after{animation:destelloCaja .7s e
 @keyframes destelloDemoLoop{0%{left:-90%}18%{left:135%}100%{left:135%}}
 input,textarea,select{transition:border-color .25s ease,box-shadow .25s ease,transform .25s ease}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(247,188,63,.45),0 0 22px rgba(247,188,63,.35);transform:scale(1.01)}
+
+/* === Encabezado móvil compacto + menú hamburguesa (13-dic-2026) === */
+section{scroll-margin-top:72px}
+.burger{display:none;background:transparent;border:1.5px solid var(--gold);border-radius:10px;width:42px;height:40px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0;transition:transform .25s ease,background .25s ease}
+.burger span{display:block;width:20px;height:2.5px;border-radius:2px;background:var(--gold2);transition:transform .3s ease,opacity .25s ease}
+.burger:active{transform:scale(.93)}
+header.open .burger{background:rgba(247,188,63,.15)}
+header.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+header.open .burger span:nth-child(2){opacity:0}
+header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.mpanel{display:none}
+@media(max-width:760px){
+ .wrap{padding:0 14px}
+ body{overflow-x:clip}
+ .hbar{flex-wrap:nowrap;gap:8px;padding:8px 0}
+ .hlogo{height:34px}
+ .logo{font-size:19px;letter-spacing:1.5px;white-space:nowrap}
+ .logo small{display:none}
+ nav{margin-left:auto;flex-wrap:nowrap;gap:8px}
+ nav a.nl{display:none}
+ nav .btn{padding:7px 9px;font-size:13px;white-space:nowrap}
+ .langbtn{padding:6px 8px;font-size:13px}
+ .burger{display:inline-flex}
+ header{position:sticky;top:0}
+ .mpanel{position:absolute;top:100%;left:0;right:0;z-index:60;background:rgba(10,17,24,.98);backdrop-filter:blur(10px);border-bottom:2px solid var(--gold);box-shadow:0 24px 44px rgba(0,0,0,.55);padding:10px 16px 16px;flex-direction:column;gap:4px;max-height:calc(100dvh - 58px);overflow-y:auto}
+ header.open .mpanel{display:flex;animation:menuPanelIn .32s ease both}
+ .mpanel a.nl{display:block;position:relative;overflow:hidden;color:var(--txt);text-decoration:none;font-size:16.5px;font-weight:600;padding:12px 14px;border-radius:10px;border:1px solid transparent;transition:transform .25s ease,color .25s ease,background .25s ease,border-color .25s ease}
+ .mpanel a.nl::after{content:'';position:absolute;top:0;left:-90%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);pointer-events:none}
+ .mpanel a.nl:hover,.mpanel a.nl:active,.mpanel a.nl:focus-visible{color:#14100a;background:linear-gradient(135deg,var(--gold2),var(--gold));border-color:var(--gold);transform:scale(1.03)}
+ .mpanel a.nl:hover::after,.mpanel a.nl:active::after{animation:destelloCaja .7s ease}
+}
+@keyframes menuPanelIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
 </style>
 </head>
 <body>
@@ -205,8 +237,10 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);bo
    <a class="nl" href="index.html#contact" data-en="Contact" data-es="Contacto">Contact</a>
    <button class="langbtn" id="langBtn" onclick="toggleLang()">ES</button>
    <a class="btn" href="tel:+13055614177">305-561-4177</a>
+   <button class="burger" id="burgerBtn" aria-label="Menú" aria-expanded="false" aria-controls="mpanel" onclick="toggleMenu()"><span></span><span></span><span></span></button>
   </nav>
  </div>
+ <div class="mpanel" id="mpanel"></div>
 </header>
 
 <div class="hero">
@@ -459,6 +493,31 @@ if (lang !== 'en') applyLang(lang);
   io.observe(el);
  });
 })();
+</script>
+<script>
+/* Menú móvil: clona los enlaces del nav al panel desplegable */
+(function(){
+  var panel=document.getElementById('mpanel');
+  if(!panel) return;
+  document.querySelectorAll('nav a.nl').forEach(function(a){
+    var c=a.cloneNode(true);
+    c.addEventListener('click',function(){ closeMenu(); });
+    panel.appendChild(c);
+  });
+  if(typeof applyLang==='function' && typeof lang!=='undefined') applyLang(lang);
+})();
+function toggleMenu(){
+  var h=document.querySelector('header');
+  var open=h.classList.toggle('open');
+  document.getElementById('burgerBtn').setAttribute('aria-expanded',open?'true':'false');
+}
+function closeMenu(){
+  document.querySelector('header').classList.remove('open');
+  var b=document.getElementById('burgerBtn');
+  if(b) b.setAttribute('aria-expanded','false');
+}
+document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
+window.addEventListener('resize',function(){ if(window.innerWidth>760) closeMenu(); });
 </script>
 </body>
 </html>
