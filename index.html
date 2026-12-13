@@ -59,7 +59,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,17,24,.92);backdrop-f
 .logofx-sm{position:relative;display:inline-block;line-height:0}
 @keyframes fxin{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-.shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,1) 50%,transparent 76%);background-size:280% 100%;background-position:130% 0;-webkit-mask-image:url('img/logo.png');mask-image:url('img/logo.png');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:shineSweep 5.5s ease-in-out infinite}
+.shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,1) 50%,transparent 76%);background-size:280% 100%;background-position:130% 0;-webkit-mask-image:url('img/logo.png?v=20261213b');mask-image:url('img/logo.png?v=20261213b');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:shineSweep 5.5s ease-in-out infinite}
 .logofx-sm .shine{animation-duration:8s}
 @keyframes shineSweep{0%{background-position:130% 0;opacity:0}8%{opacity:1}38%{background-position:-35% 0;opacity:1}48%,100%{background-position:-35% 0;opacity:0}}
 .orbit{position:absolute;left:50%;top:24%;width:68%;height:60%;transform:translate(-50%,-50%) rotate(-6deg);pointer-events:none}
@@ -268,12 +268,22 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
  .card:hover .ic,.wcard:hover .ic{transform:none}
  input:focus,textarea:focus,select:focus{transform:none}
 }
+
+/* === Ronda 2 anti-salto (13-dic-2026): en móvil la aparición al bajar
+   es SOLO fundido, sin desplazamiento. El translateY(28px)/scale(1.2)
+   del reveal hacía que cada tarjeta/título "cayera un eslabón" al
+   entrar mientras Yilbert leía. En PC la animación completa se queda. */
+@media(max-width:760px){
+ html,body{overflow-x:clip}
+ html.anim .reveal,html.anim .zoomreveal{transform:none;transition:opacity .45s ease}
+ html.anim .reveal.in,html.anim .zoomreveal.in{transform:none}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap hbar">
-  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
+  <span class="logofx-sm"><img class="hlogo" src="img/logo.png?v=20261213b" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
   <a class="logo" href="#">SYL<span>UX</span><small data-en="SOFTWARE · APPS · WEBSITES" data-es="SOFTWARE · APPS · PÁGINAS WEB">SOFTWARE · APPS · WEBSITES</small></a>
   <nav>
    <a class="nl" href="#services" data-en="Services" data-es="Servicios">Services</a>
@@ -295,7 +305,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 
 <div class="hero">
  <div class="wrap">
-  <div class="logofx"><img class="herologo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC — software company in Miami logo"><span class="shine" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><span class="osq"><span class="oring"></span><span class="ospin"><span class="odot"></span></span><span class="ospin d2"><span class="odot"></span></span></span></span></div>
+  <div class="logofx"><img class="herologo" src="img/logo.png?v=20261213b" width="640" height="560" alt="SYLUX LLC — software company in Miami logo"><span class="shine" aria-hidden="true"></span><span class="orbit" aria-hidden="true"><span class="osq"><span class="oring"></span><span class="ospin"><span class="odot"></span></span><span class="ospin d2"><span class="odot"></span></span></span></span></div>
   <h1 data-en="Software That Moves Your Business Forward" data-es="Software que hace avanzar tu negocio">Software That Moves <em>Your Business</em> Forward</h1>
   <p class="sub" data-en="SYLUX LLC is a Miami software company. We build custom software, apps and websites for local businesses — accounting, employee tracking, appointment booking and social media — and we created SYLUX, the AI access-control system for condominiums." data-es="SYLUX LLC es una compañía de software de Miami. Creamos software a medida, aplicaciones y páginas web para negocios locales — contabilidad, control de empleados, agendas de citas y redes sociales — y creamos SYLUX, el sistema de control de acceso con IA para condominios.">SYLUX LLC is a Miami software company. We build custom software, apps and websites for local businesses — accounting, employee tracking, appointment booking and social media — and we created SYLUX, the AI access-control system for condominiums.</p>
   <p style="text-align:center;font-size:clamp(19px,2.6vw,26px);font-weight:800;color:var(--gold);margin:20px auto 2px;max-width:840px;line-height:1.35" data-en="“If you can imagine it, I build it for you. Your imagination is the limit.”" data-es="«Si tú lo imaginas, yo lo creo para ti. Tu imaginación es el límite.»">“If you can imagine it, I build it for you. Your imagination is the limit.”</p>
@@ -323,7 +333,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
   <p class="lead" data-en="One local company for all your business technology. Tell us what your business needs — in many cases, we build it for you." data-es="Una sola compañía local para toda la tecnología de tu negocio. Cuéntanos qué necesita tu negocio — en muchos casos, lo creamos para ti.">One local company for all your business technology. Tell us what your business needs — in many cases, we build it for you.</p>
   <div class="split" id="video" style="margin-bottom:46px">
    <div>
-    <video controls preload="none" poster="img/servicios-poster.jpg" playsinline style="width:100%;max-width:360px;margin:0 auto;display:block;border-radius:14px;border:1px solid var(--line);background:#000" src="video/sylux-servicios.mp4"></video>
+    <video controls preload="none" poster="img/servicios-poster.jpg?v=20261213b" playsinline style="width:100%;max-width:360px;margin:0 auto;display:block;border-radius:14px;border:1px solid var(--line);background:#000" src="video/sylux-servicios.mp4?v=20261213b"></video>
    </div>
    <div>
     <h3 style="font-size:24px;margin-bottom:12px" data-en="Watch: everything SYLUX can do for you" data-es="Mira: todo lo que SYLUX puede hacer por ti">Watch: everything SYLUX can do for you</h3>
@@ -417,7 +427,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
    <div class="step"><span class="n">3</span><h3 data-en="Everything on record" data-es="Todo queda registrado">Everything on record</h3><p data-en="Every entry is saved with its photo, date and time. If the board ever needs to know who entered and when, the answer is one search away." data-es="Cada entrada se guarda con su foto, fecha y hora. Si la junta alguna vez necesita saber quién entró y cuándo, la respuesta está a una búsqueda de distancia.">Every entry is saved with its photo, date and time. If the board ever needs to know who entered and when, the answer is one search away.</p></div>
   </div>
   <figure class="shot" style="margin-top:26px">
-   <img src="img/panel-guardia-v2.jpg" width="1222" height="390" alt="SYLUX guard panel — AI access control dashboard for condominiums, live cameras and recent entry events" loading="lazy">
+   <img src="img/panel-guardia-v2.jpg?v=20261213b" width="1222" height="390" alt="SYLUX guard panel — AI access control dashboard for condominiums, live cameras and recent entry events" loading="lazy">
    <div class="chips"><span class="chip" data-en="📹 Live cameras" data-es="📹 Cámaras en vivo">📹 Live cameras</span><span class="chip" data-en="⚡ Instant recognition cards" data-es="⚡ Tarjetas de reconocimiento instantáneas">⚡ Instant recognition cards</span><span class="chip" data-en="📸 Photo log of every entry" data-es="📸 Registro con foto de cada entrada">📸 Photo log of every entry</span></div>
    <figcaption data-en="The SYLUX guard panel: live cameras, instant recognition cards and a complete log of recent entries. Interface available in English and Spanish." data-es="El panel del guardia de SYLUX: cámaras en vivo, tarjetas de reconocimiento instantáneas y registro completo de entradas recientes. Interfaz disponible en inglés y español.">The SYLUX guard panel: live cameras, instant recognition cards and a complete log of recent entries. Interface available in English and Spanish.</figcaption>
   </figure>
@@ -471,8 +481,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
    </ul>
   </div>
   <div>
-   <img class="ph" src="img/face.webp" width="2048" height="1152" alt="AI face recognition at a condominium gate in Miami — SYLUX access control" loading="lazy" style="margin-bottom:18px">
-   <img class="ph" src="img/plate.webp" width="2048" height="1152" alt="Automatic license plate recognition for gated communities in Florida — SYLUX" loading="lazy">
+   <img class="ph" src="img/face.webp?v=20261213b" width="2048" height="1152" alt="AI face recognition at a condominium gate in Miami — SYLUX access control" loading="lazy" style="margin-bottom:18px">
+   <img class="ph" src="img/plate.webp?v=20261213b" width="2048" height="1152" alt="Automatic license plate recognition for gated communities in Florida — SYLUX" loading="lazy">
   </div>
  </div>
 </section>
@@ -489,10 +499,10 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
  <div class="wrap">
   <h2 data-en="Watch SYLUX in Action — Demo Video" data-es="Mira SYLUX en acción — video DEMO">Watch SYLUX in Action — Demo Video</h2>
   <p class="lead" data-en="Watch the short demo video right here, or download it and share it with your board or management company. No sign-up needed." data-es="Mira el video demo aquí mismo, o descárgalo y compártelo con tu junta o tu compañía administradora. Sin registrarse.">Watch the short demo video right here, or download it and share it with your board or management company. No sign-up needed.</p>
-  <div class="demobox"><video controls preload="metadata" playsinline style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:block" src="video/sylux-demo-en.mp4"></video></div>
+  <div class="demobox"><video controls preload="metadata" playsinline style="width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:block" src="video/sylux-demo-en.mp4?v=20261213b"></video></div>
   <div class="cta-row" style="margin-top:22px">
-   <a class="btn" href="video/sylux-demo-en.mp4" download data-en="⬇ Download the Demo Video (English)" data-es="⬇ Descargar el video DEMO (inglés)">⬇ Download the Demo Video (English)</a>
-   <a class="btn ghost" href="video/sylux-demo-es.mp4" download data-en="⬇ Download the Demo Video (Spanish)" data-es="⬇ Descargar el video DEMO (español)">⬇ Download the Demo Video (Spanish)</a>
+   <a class="btn" href="video/sylux-demo-en.mp4?v=20261213b" download data-en="⬇ Download the Demo Video (English)" data-es="⬇ Descargar el video DEMO (inglés)">⬇ Download the Demo Video (English)</a>
+   <a class="btn ghost" href="video/sylux-demo-es.mp4?v=20261213b" download data-en="⬇ Download the Demo Video (Spanish)" data-es="⬇ Descargar el video DEMO (español)">⬇ Download the Demo Video (Spanish)</a>
   </div>
   <h3 style="margin-top:36px" data-en="Advanced Demo — Full Live Walkthrough" data-es="Demo avanzado — recorrido completo en vivo">Advanced Demo — Full Live Walkthrough</h3>
   <p class="lead" data-en="The long, explanatory version: the complete system working live — registration, face and license plate recognition, and the guard's panel, step by step." data-es="La versión larga y explicativa: el sistema completo trabajando en vivo — registro, reconocimiento de rostros y placas, y el panel del guardia, paso a paso.">The long, explanatory version: the complete system working live — registration, face and license plate recognition, and the guard's panel, step by step.</p>

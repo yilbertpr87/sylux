@@ -46,7 +46,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(10,17,24,.92);backdrop-f
 .hbar{display:flex;align-items:center;gap:18px;padding:12px 0}
 .hlogo{height:54px;width:auto}
 .logofx-sm{position:relative;display:inline-block;line-height:0}
-.shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,1) 50%,transparent 76%);background-size:280% 100%;background-position:130% 0;-webkit-mask-image:url('img/logo.png');mask-image:url('img/logo.png');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:shineSweep 8s ease-in-out infinite}
+.shine{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 24%,rgba(255,255,255,1) 50%,transparent 76%);background-size:280% 100%;background-position:130% 0;-webkit-mask-image:url('img/logo.png?v=20261213b');mask-image:url('img/logo.png?v=20261213b');-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;animation:shineSweep 8s ease-in-out infinite}
 @keyframes shineSweep{0%{background-position:130% 0;opacity:0}8%{opacity:1}38%{background-position:-35% 0;opacity:1}48%,100%{background-position:-35% 0;opacity:0}}
 .logo{font-size:30px;font-weight:800;letter-spacing:3px;color:#fff;text-decoration:none}
 .logo span{color:var(--gold)}
@@ -235,12 +235,22 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
  .card:hover .ic,.wcard:hover .ic{transform:none}
  input:focus,textarea:focus,select:focus{transform:none}
 }
+
+/* === Ronda 2 anti-salto (13-dic-2026): en móvil la aparición al bajar
+   es SOLO fundido, sin desplazamiento. El translateY(28px)/scale(1.2)
+   del reveal hacía que cada tarjeta/título "cayera un eslabón" al
+   entrar mientras Yilbert leía. En PC la animación completa se queda. */
+@media(max-width:760px){
+ html,body{overflow-x:clip}
+ html.anim .reveal,html.anim .zoomreveal{transform:none;transition:opacity .45s ease}
+ html.anim .reveal.in,html.anim .zoomreveal.in{transform:none}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="wrap hbar">
-  <span class="logofx-sm"><img class="hlogo" src="img/logo.png" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
+  <span class="logofx-sm"><img class="hlogo" src="img/logo.png?v=20261213b" width="640" height="560" alt="SYLUX LLC logo"><span class="shine" aria-hidden="true"></span></span>
   <a class="logo" href="index.html">SYL<span>UX</span><small data-en="SOFTWARE · APPS · WEBSITES" data-es="SOFTWARE · APPS · PÁGINAS WEB">SOFTWARE · APPS · WEBSITES</small></a>
   <nav>
    <a class="nl" href="index.html#services" data-en="Services" data-es="Servicios">Services</a>
