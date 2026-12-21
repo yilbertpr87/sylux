@@ -257,7 +257,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
    <a class="btn ghost" href="https://wa.me/13055614177" target="_blank" rel="noopener" data-en="Text / WhatsApp Us" data-es="Escríbenos por WhatsApp">Text / WhatsApp Us</a>
   </div>
   <div class="cta-row">
-   <a class="btn" href="https://forms.gle/ix3vGwLAucrCxzmZ8" target="_blank" rel="noopener" data-en="Get a Quote" data-es="Pedir cotización">Get a Quote</a>
+   <a class="btn qf-open" href="#sylux-cotizacion" data-qf-service="redes" data-en="Get a Quote" data-es="Pedir cotización">Get a Quote</a>
    <a class="btn ghost" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3pmmDBdYfJ-uTJKrWV7A3sm_knORwLDyRJS-gKmihy5A1b2NcLY_cGAgbVxmZWjxNlza_vFIFZ" target="_blank" rel="noopener" data-en="Book Your Call" data-es="Agenda tu llamada">Book Your Call</a>
   </div>
   <div class="badges">
@@ -332,7 +332,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg
 <p style="text-align:center;font-size:clamp(19px,2.6vw,25px);font-weight:800;color:var(--gold);margin:34px auto 0;max-width:840px;line-height:1.35;padding:0 20px" data-en="“If you can imagine it, I build it for you. Your imagination is the limit.”" data-es="«Si tú lo imaginas, yo lo creo para ti. Tu imaginación es el límite.»">“If you can imagine it, I build it for you. Your imagination is the limit.”</p>
 <div style="text-align:center;padding:6px 20px 46px">
  <div class="cta-row" style="margin-bottom:0">
-  <a class="btn" href="https://forms.gle/ix3vGwLAucrCxzmZ8" target="_blank" rel="noopener" data-en="Get a Quote" data-es="Pedir cotización">Get a Quote</a>
+  <a class="btn qf-open" href="#sylux-cotizacion" data-qf-service="redes" data-en="Get a Quote" data-es="Pedir cotización">Get a Quote</a>
   <a class="btn ghost" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ3pmmDBdYfJ-uTJKrWV7A3sm_knORwLDyRJS-gKmihy5A1b2NcLY_cGAgbVxmZWjxNlza_vFIFZ" target="_blank" rel="noopener" data-en="Book Your Call" data-es="Agenda tu llamada">Book Your Call</a>
  </div>
 </div>
@@ -428,6 +428,228 @@ function closeMenu(){
 }
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
 window.addEventListener('resize',function(){ if(window.innerWidth>760) closeMenu(); });
+</script>
+<!-- Formulario de cotización en la propia página (2026-12-21). Respaldo anterior: https://forms.gle/ix3vGwLAucrCxzmZ8 -->
+<style>
+@keyframes qfPopIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes qfGoldPulse{0%,100%{box-shadow:0 0 0 0 rgba(247,188,63,.45),0 18px 50px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 7px rgba(247,188,63,0),0 18px 60px rgba(0,0,0,.65)}}
+.qf-overlay{position:fixed;inset:0;z-index:200;background:rgba(4,9,14,.78);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:18px 12px 30px}
+.qf-overlay.qf-open{display:flex}
+.qf-box{background:linear-gradient(180deg,#0e1a26,#0a1118);border:1px solid #2a4258;border-radius:18px;max-width:640px;width:100%;padding:26px 24px 22px;position:relative;animation:qfPopIn .35s ease both,qfGoldPulse 3.2s ease-in-out infinite}
+.qf-x{position:absolute;top:10px;right:12px;width:38px;height:38px;border-radius:50%;border:1px solid #2a4258;background:#101c29;color:#e9eff5;font-size:20px;line-height:1;cursor:pointer}
+.qf-x:hover{border-color:#f7bc3f;color:#f7bc3f}
+.qf-title{font-size:clamp(22px,4vw,30px);font-weight:800;color:#f7bc3f;margin:0 40px 6px 0;line-height:1.2}
+.qf-desc{color:#9db2c3;font-size:15px;margin-bottom:16px}
+.qf-form label.qf-lab{display:block;font-weight:700;font-size:14.5px;margin:14px 0 6px;color:#e9eff5}
+.qf-form .qf-req{color:#f7bc3f}
+.qf-form input[type=text],.qf-form input[type=tel],.qf-form input[type=email],.qf-form textarea{width:100%;background:#0a1118;border:1px solid #2a4258;border-radius:10px;color:#e9eff5;padding:12px 13px;font-size:16px;font-family:inherit}
+.qf-form textarea{min-height:96px;resize:vertical}
+.qf-form input:focus,.qf-form textarea:focus{outline:none;border-color:#f7bc3f;box-shadow:0 0 0 3px rgba(247,188,63,.22)}
+.qf-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.qf-opts{grid-template-columns:1fr}}
+.qf-opt{display:flex;align-items:center;gap:9px;background:#101c29;border:1px solid #2a4258;border-radius:10px;padding:10px 12px;cursor:pointer;font-size:14.5px;color:#e9eff5}
+.qf-opt:hover{border-color:#f7bc3f}
+.qf-opt input{width:18px;height:18px;accent-color:#e9a319;flex:none}
+.qf-opt.qf-sel{border-color:#f7bc3f;background:#16263a}
+.qf-err{display:none;background:#3a1414;border:1px solid #c0392b;color:#ffd7d2;border-radius:10px;padding:11px 13px;margin-top:14px;font-size:14.5px}
+.qf-ok{display:none;background:#12351f;border:1px solid #2fbf71;color:#c9f5da;border-radius:10px;padding:11px 13px;margin-top:14px;font-size:14.5px}
+.qf-send{width:100%;margin-top:18px;background:linear-gradient(180deg,#f7bc3f,#e9a319);color:#14100a;border:none;border-radius:12px;padding:15px;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit}
+.qf-send:hover{filter:brightness(1.07)}
+.qf-note{color:#9db2c3;font-size:13px;text-align:center;margin-top:10px}
+.qf-section{padding:52px 0 56px}
+.qf-card{background:linear-gradient(180deg,#0e1a26,#0a1118);border:1px solid #2a4258;border-radius:18px;max-width:760px;margin:0 auto;padding:30px 26px 24px;animation:qfGoldPulse 3.2s ease-in-out infinite}
+@media(max-width:560px){.qf-box{padding:22px 16px 18px}.qf-card{padding:24px 16px 18px}}
+</style>
+<script>
+(function(){
+"use strict";
+var QF_WA="13055614177";
+var QF_FIELDS=[
+ {k:"nombre",t:"text",req:true,es:"Nombre completo",en:"Full name",phEs:"Tu nombre completo",phEn:"Your full name"},
+ {k:"negocio",t:"text",es:"Nombre de tu negocio",en:"Business name",phEs:"Nombre de tu negocio o comunidad",phEn:"Your business or community name"},
+ {k:"telefono",t:"tel",req:true,es:"Teléfono / WhatsApp",en:"Phone (WhatsApp)",phEs:"Tu teléfono o WhatsApp",phEn:"Your phone or WhatsApp"},
+ {k:"correo",t:"email",es:"Correo electrónico",en:"Email",phEs:"Tu correo electrónico",phEn:"Your email"},
+ {k:"ciudad",t:"text",es:"Ciudad y estado",en:"City & state",phEs:"Ej.: Hialeah, FL",phEn:"E.g.: Hialeah, FL"},
+ {k:"servicio",t:"checkbox",es:"¿Qué servicio te interesa?",en:"What service do you need?",opts:[
+   ["web","Página web","Website"],["tienda","Tienda en línea","Online store"],
+   ["acceso","Control de acceso con IA","AI access control"],["panel","Panel de control de empleados","Employee panel"],
+   ["redes","Redes sociales con IA","AI social media"],["contabilidad","Contabilidad y organización","Bookkeeping"],
+   ["medida","Software a medida","Custom software"],["noseguro","No estoy seguro, necesito orientación","Not sure, I need guidance"]]},
+ {k:"tieneweb",t:"radio",es:"¿Ya tienes página web?",en:"Do you already have a website?",opts:[
+   ["si","Sí","Yes"],["no","No","No"],["soloredes","Solo redes sociales","Social media only"]]},
+ {k:"presupuesto",t:"radio",es:"Presupuesto aproximado",en:"Approximate budget",opts:[
+   ["menos500","Menos de $500","Under $500"],["500a1000","$500 – $1,000","$500 – $1,000"],
+   ["1000a2500","$1,000 – $2,500","$1,000 – $2,500"],["mas2500","Más de $2,500","Over $2,500"],
+   ["hablarlo","Prefiero hablarlo","Let's discuss"]]},
+ {k:"contacto",t:"radio",es:"¿Cómo prefieres que te contactemos?",en:"How should we contact you?",opts:[
+   ["llamada","Llamada","Phone call"],["whatsapp","WhatsApp","WhatsApp"],["correo","Correo","Email"]]},
+ {k:"horario",t:"text",es:"Mejor horario para contactarte",en:"Best time to reach you",phEs:"Ej.: mañanas, después de las 6 pm",phEn:"E.g.: mornings, after 6 pm"},
+ {k:"mensaje",t:"textarea",es:"Cuéntanos de tu negocio y qué necesitas",en:"Tell us about your business and what you need",phEs:"Cuéntanos con calma qué necesita tu negocio",phEn:"Tell us what your business needs"},
+ {k:"supo",t:"radio",es:"¿Cómo supiste de nosotros?",en:"How did you hear about us?",opts:[
+   ["google","Google","Google"],["instagram","Instagram","Instagram"],["facebook","Facebook","Facebook"],
+   ["youtube","YouTube","YouTube"],["recomendacion","Recomendación","Referral"],["otro","Otro","Other"]]}
+];
+var QF_T={
+ title:{es:"Pide tu cotización",en:"Request your quote"},
+ desc:{es:"Bienvenido a SYLUX LLC. Llena esta planilla con calma y cuéntanos qué necesita tu negocio: te contactamos hoy mismo en horario laboral.",
+       en:"Welcome to SYLUX LLC. Take your time filling this out and tell us what your business needs: we will contact you today during business hours."},
+ send:{es:"Enviar por WhatsApp",en:"Send via WhatsApp"},
+ note:{es:"Al enviar se abre tu WhatsApp con los datos ya escritos y nos llega una copia por correo. Sin salir de esta página.",
+       en:"Sending opens your WhatsApp with everything pre-filled and emails us a copy. Without leaving this page."},
+ errReq:{es:"Falta tu nombre y tu teléfono. Son los dos datos obligatorios para poder contactarte.",
+         en:"Your name and phone are missing. Those two are required so we can contact you."},
+ errMail:{es:"Revisa tu correo electrónico: parece que tiene un error.",en:"Please check your email: it looks incorrect."},
+ ok:{es:"¡Gracias! Se abrió tu WhatsApp con tu cotización lista para enviar. Toca enviar allí y te contactamos hoy mismo en horario laboral.",
+     en:"Thank you! Your WhatsApp opened with your quote ready to send. Tap send there and we will contact you today during business hours."},
+ close:{es:"Cerrar",en:"Close"},
+ hola:{es:"Hola SYLUX LLC, quiero pedir una cotización.",en:"Hello SYLUX LLC, I would like to request a quote."}
+};
+function qfLang(){try{return localStorage.getItem("sylux-lang")==="es"?"es":"en";}catch(e){return document.documentElement.lang==="es"?"es":"en";}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+function formHTML(prefix){
+ var L=qfLang(),h="";
+ QF_FIELDS.forEach(function(f){
+  h+='<label class="qf-lab" for="'+prefix+"-"+f.k+'">'+esc(f[L])+(f.req?' <span class="qf-req">*</span>':"")+"</label>";
+  if(f.t==="checkbox"||f.t==="radio"){
+   h+='<div class="qf-opts" role="group" aria-label="'+esc(f[L])+'">';
+   f.opts.forEach(function(o){
+    h+='<label class="qf-opt"><input type="'+f.t+'" name="'+prefix+"-"+f.k+'" value="'+o[0]+'"><span>'+esc(L==="es"?o[1]:o[2])+"</span></label>";
+   });
+   h+="</div>";
+  }else if(f.t==="textarea"){
+   h+='<textarea id="'+prefix+"-"+f.k+'" name="'+f.k+'" placeholder="'+esc(L==="es"?f.phEs:f.phEn)+'"></textarea>';
+  }else{
+   h+='<input type="'+f.t+'" id="'+prefix+"-"+f.k+'" name="'+f.k+'" placeholder="'+esc(L==="es"?f.phEs:f.phEn)+'"'+(f.req?" required":"")+">";
+  }
+ });
+ h+='<div class="qf-err" role="alert"></div><div class="qf-ok" role="status"></div>';
+ h+='<button type="submit" class="qf-send">'+esc(QF_T.send[L])+"</button>";
+ h+='<p class="qf-note">'+esc(QF_T.note[L])+"</p>";
+ return h;
+}
+function collect(form,prefix){
+ var d={};
+ QF_FIELDS.forEach(function(f){
+  if(f.t==="checkbox"){
+   d[f.k]=Array.prototype.map.call(form.querySelectorAll('input[name="'+prefix+"-"+f.k+'"]:checked'),function(i){return i.value;});
+  }else if(f.t==="radio"){
+   var c=form.querySelector('input[name="'+prefix+"-"+f.k+'"]:checked'); d[f.k]=c?c.value:"";
+  }else{
+   var el=form.querySelector('[name="'+f.k+'"]'); d[f.k]=el?el.value.trim():"";
+  }
+ });
+ return d;
+}
+function optLabel(f,v,L){for(var i=0;i<f.opts.length;i++){if(f.opts[i][0]===v)return L==="es"?f.opts[i][1]:f.opts[i][2];}return v;}
+function buildMessage(d,L){
+ var lines=[QF_T.hola[L],""];
+ QF_FIELDS.forEach(function(f){
+  var v=d[f.k];
+  if(f.t==="checkbox"){ if(v.length) lines.push(f[L]+": "+v.map(function(x){return optLabel(f,x,L);}).join(", ")); }
+  else if(f.t==="radio"){ if(v) lines.push(f[L]+": "+optLabel(f,v,L)); }
+  else if(v){ lines.push(f[L]+": "+v); }
+ });
+ return lines.join("\n");
+}
+function qfReveal(el){var ov=document.getElementById("qf-overlay");if(ov&&ov.contains(el)){ov.scrollTo({top:Math.max(0,el.offsetTop-140),behavior:"smooth"});}else{el.scrollIntoView({behavior:"smooth",block:"center"});}}
+function wireForm(form,prefix){
+ form.addEventListener("change",function(e){
+  if(e.target.type==="checkbox"||e.target.type==="radio"){
+   form.querySelectorAll(".qf-opt").forEach(function(l){
+    var i=l.querySelector("input"); l.classList.toggle("qf-sel",!!(i&&i.checked));
+   });
+  }
+ });
+ form.addEventListener("submit",function(e){
+  e.preventDefault();
+  var L=qfLang(),d=collect(form,prefix);
+  var err=form.querySelector(".qf-err"),ok=form.querySelector(".qf-ok");
+  err.style.display="none"; ok.style.display="none";
+  if(!d.nombre||!d.telefono){err.textContent=QF_T.errReq[L];err.style.display="block";qfReveal(err);return;}
+  if(d.correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)){err.textContent=QF_T.errMail[L];err.style.display="block";qfReveal(err);return;}
+  var msg=buildMessage(d,L);
+  /* Copia por correo (mismo servicio ya usado en el formulario de contacto) */
+  try{
+   var payload={_subject:"Cotización desde syluxllc.com — "+d.nombre,_template:"table",_captcha:"false",
+     Nombre:d.nombre,Negocio:d.negocio,Telefono:d.telefono,Correo:d.correo,Ciudad:d.ciudad,
+     Servicio:d.servicio.join(", "),Tiene_web:d.tieneweb,Presupuesto:d.presupuesto,
+     Contacto_preferido:d.contacto,Horario:d.horario,Mensaje:d.mensaje,Como_supo:d.supo,
+     Idioma:L,Pagina:location.pathname};
+   fetch("https://formsubmit.co/ajax/yilbert@syluxllc.com",{method:"POST",keepalive:true,
+     headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)}).catch(function(){});
+  }catch(ex){}
+  window.open("https://wa.me/"+QF_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  ok.textContent=QF_T.ok[L]; ok.style.display="block";
+  qfReveal(ok);
+ });
+}
+/* Formulario completo al final de la página, antes del footer */
+var footer=document.querySelector("footer");
+if(footer&&!document.getElementById("sylux-cotizacion")){
+ var sec=document.createElement("section");
+ sec.className="qf-section"; sec.id="sylux-cotizacion";
+ sec.innerHTML='<div class="wrap"><div class="qf-card"><h2 class="qf-title" data-qf="title"></h2><p class="qf-desc" data-qf="desc"></p><form class="qf-form" id="qf-form-end" novalidate></form></div></div>';
+ footer.parentNode.insertBefore(sec,footer);
+}
+/* Ventanita (modal) */
+var overlay=document.createElement("div");
+overlay.className="qf-overlay"; overlay.id="qf-overlay";
+overlay.innerHTML='<div class="qf-box" role="dialog" aria-modal="true" aria-labelledby="qf-modal-title">'
+ +'<button type="button" class="qf-x" id="qf-close" aria-label="Cerrar">×</button>'
+ +'<h2 class="qf-title" id="qf-modal-title" data-qf="title"></h2><p class="qf-desc" data-qf="desc"></p>'
+ +'<form class="qf-form" id="qf-form-modal" novalidate></form></div>';
+document.body.appendChild(overlay);
+var lastFocus=null,scrollY=0;
+function renderAll(keep){
+ var L=qfLang();
+ document.querySelectorAll("[data-qf]").forEach(function(el){el.textContent=QF_T[el.getAttribute("data-qf")][L];});
+ var cb=document.getElementById("qf-close"); if(cb)cb.setAttribute("aria-label",QF_T.close[L]);
+ [["qf-form-end","qfend"],["qf-form-modal","qfmod"]].forEach(function(pair){
+  var form=document.getElementById(pair[0]); if(!form)return;
+  var saved=keep?collect(form,pair[1]):null;
+  form.innerHTML=formHTML(pair[1]);
+  if(saved){
+   QF_FIELDS.forEach(function(f){
+    if(f.t==="checkbox"||f.t==="radio"){
+     var vals=f.t==="checkbox"?saved[f.k]:[saved[f.k]];
+     form.querySelectorAll('input[name="'+pair[1]+"-"+f.k+'"]').forEach(function(i){
+      i.checked=vals.indexOf(i.value)>=0; i.closest(".qf-opt").classList.toggle("qf-sel",i.checked);
+     });
+    }else{var el=form.querySelector('[name="'+f.k+'"]'); if(el)el.value=saved[f.k]||"";}
+   });
+  }
+ });
+}
+renderAll(false);
+wireForm(document.getElementById("qf-form-end"),"qfend");
+wireForm(document.getElementById("qf-form-modal"),"qfmod");
+function openModal(service){
+ lastFocus=document.activeElement; scrollY=window.scrollY;
+ if(service){
+  var box=document.querySelector('#qf-form-modal input[name="qfmod-servicio"][value="'+service+'"]');
+  if(box&&!box.checked){box.checked=true;box.closest(".qf-opt").classList.add("qf-sel");}
+ }
+ overlay.classList.add("qf-open");
+ document.body.style.overflow="hidden";
+ var first=document.getElementById("qfmod-nombre"); if(first)first.focus({preventScroll:true});
+}
+function closeModal(){
+ overlay.classList.remove("qf-open");
+ document.body.style.overflow="";
+ window.scrollTo({top:scrollY,left:0,behavior:"instant"});
+ if(lastFocus&&lastFocus.focus)lastFocus.focus({preventScroll:true});
+}
+document.querySelectorAll(".qf-open").forEach(function(a){
+ a.addEventListener("click",function(e){e.preventDefault();openModal(a.getAttribute("data-qf-service")||"");});
+});
+document.getElementById("qf-close").addEventListener("click",closeModal);
+overlay.addEventListener("click",function(e){if(e.target===overlay)closeModal();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.contains("qf-open"))closeModal();});
+/* Re-render en el idioma activo cuando el visitante cambia ES/EN */
+var lastLang=qfLang();
+setInterval(function(){var L=qfLang(); if(L!==lastLang){lastLang=L;renderAll(true);}},600);
+window.SYLUX_QF={open:openModal,close:closeModal,fields:QF_FIELDS,buildMessage:buildMessage,collect:collect};
+})();
 </script>
 </body>
 </html>
