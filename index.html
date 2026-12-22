@@ -661,6 +661,31 @@ function closeMenu(){
 document.addEventListener('keydown',function(e){ if(e.key==='Escape') closeMenu(); });
 window.addEventListener('resize',function(){ if(window.innerWidth>760) closeMenu(); });
 </script>
+
+<!-- Fondo con dibujos SYLUX en toda la página (2026-12-21): mismo patrón del hero
+     (PC, escudo, círculos, gráfica, teléfono) en todas las secciones y cuadros,
+     opacidad baja para no dañar la lectura. Solo fondos: sin cambio de layout. -->
+<style>
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px}
+section,footer{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px}
+section.alt{background-color:var(--bg2);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E");background-size:300px 300px;background-position:150px 90px}
+section:nth-of-type(3n){background-position:110px 40px}
+section:nth-of-type(3n+1){background-position:0 0}
+section:nth-of-type(3n+2){background-position:190px 160px}
+.strip{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(90deg,#13222f,#0e1a26);background-size:300px 300px,cover}
+.why{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%2314110a' stroke-opacity='0.10' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#f7bc3f 0%,#e9a319 55%,#d97b06 100%);background-size:300px 300px,cover}
+.card,.step,.wcard,.shot,details,.qf-card,.qf-box,.qf-opt{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E");background-size:240px 240px}
+.card.best,.featured{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(135deg,#1a2431,#14202e 55%,#201b0f);background-size:240px 240px,cover}
+.badge,.chip{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E");background-size:180px 180px}
+section .qf-card,.qf-overlay .qf-box{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.055' stroke-width='2'%3E%3Crect x='28' y='30' width='64' height='44' rx='5'/%3E%3Cpath d='M48 88h24M60 74v14'/%3E%3Cpath d='M218 30l26 12v22c0 18-11 30-26 38-15-8-26-20-26-38V42z'/%3E%3Crect x='112' y='118' width='56' height='34' rx='5'/%3E%3Cpath d='M124 142l10-10 8 6 12-14'/%3E%3Ccircle cx='252' cy='198' r='24'/%3E%3Ccircle cx='252' cy='198' r='9'/%3E%3Cpath d='M252 174v8M252 214v8M228 198h8M268 198h8'/%3E%3Cpath d='M36 222v48M36 248l22-14 18 10 24-18'/%3E%3Cpath d='M32 270h80'/%3E%3Crect x='198' y='246' width='30' height='52' rx='6'/%3E%3Cpath d='M208 288h10'/%3E%3C/g%3E%3C/svg%3E"),linear-gradient(180deg,#0e1a26,#0a1118);background-size:240px 240px,cover}
+footer{background-color:var(--bg)}
+.qf-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+@media(max-width:480px){.qf-actions{grid-template-columns:1fr}}
+.qf-actions .qf-send{margin-top:0}
+.qf-actions .qf-send-mail{background:linear-gradient(180deg,#f7bc3f,#e9a319);color:#14100a}
+.qf-actions .qf-send-wa{background:linear-gradient(180deg,#25c05e,#128c4a);color:#fff}
+.qf-send[disabled]{opacity:.55;cursor:wait}
+</style>
 <!-- Formulario de cotización en la propia página (2026-12-21). Respaldo anterior: https://forms.gle/ix3vGwLAucrCxzmZ8 -->
 <style>
 @keyframes qfPopIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -725,14 +750,20 @@ var QF_T={
  title:{es:"Pide tu cotización",en:"Request your quote"},
  desc:{es:"Bienvenido a SYLUX LLC. Llena esta planilla con calma y cuéntanos qué necesita tu negocio: te contactamos hoy mismo en horario laboral.",
        en:"Welcome to SYLUX LLC. Take your time filling this out and tell us what your business needs: we will contact you today during business hours."},
- send:{es:"Enviar por WhatsApp",en:"Send via WhatsApp"},
- note:{es:"Al enviar se abre tu WhatsApp con los datos ya escritos y nos llega una copia por correo. Sin salir de esta página.",
-       en:"Sending opens your WhatsApp with everything pre-filled and emails us a copy. Without leaving this page."},
+ sendMail:{es:"Enviar por correo",en:"Send by email"},
+ sendWa:{es:"Enviar por WhatsApp",en:"Send via WhatsApp"},
+ sending:{es:"Enviando…",en:"Sending…"},
+ note:{es:"Elige cómo enviarla: por correo, con un solo clic y sin salir de esta página, o por WhatsApp con los datos ya escritos.",
+       en:"Choose how to send it: by email, with one click and without leaving this page, or via WhatsApp with everything pre-filled."},
  errReq:{es:"Falta tu nombre y tu teléfono. Son los dos datos obligatorios para poder contactarte.",
          en:"Your name and phone are missing. Those two are required so we can contact you."},
  errMail:{es:"Revisa tu correo electrónico: parece que tiene un error.",en:"Please check your email: it looks incorrect."},
  ok:{es:"¡Gracias! Se abrió tu WhatsApp con tu cotización lista para enviar. Toca enviar allí y te contactamos hoy mismo en horario laboral.",
      en:"Thank you! Your WhatsApp opened with your quote ready to send. Tap send there and we will contact you today during business hours."},
+ okMail:{es:"Cotización enviada, gracias. Te contactamos hoy mismo en horario laboral.",
+     en:"Quote sent, thank you. We will contact you today during business hours."},
+ errSend:{es:"No se pudo enviar por correo. Revisa tu conexión e inténtalo otra vez, o envíala por WhatsApp con el botón verde.",
+     en:"The email could not be sent. Check your connection and try again, or send it via WhatsApp with the green button."},
  close:{es:"Cerrar",en:"Close"},
  hola:{es:"Hola SYLUX LLC, quiero pedir una cotización.",en:"Hello SYLUX LLC, I would like to request a quote."}
 };
@@ -755,7 +786,8 @@ function formHTML(prefix){
   }
  });
  h+='<div class="qf-err" role="alert"></div><div class="qf-ok" role="status"></div>';
- h+='<button type="submit" class="qf-send">'+esc(QF_T.send[L])+"</button>";
+ h+='<div class="qf-actions"><button type="submit" class="qf-send qf-send-mail" data-qf-channel="mail">'+esc(QF_T.sendMail[L])+'</button>'
+   +'<button type="button" class="qf-send qf-send-wa" data-qf-channel="wa">'+esc(QF_T.sendWa[L])+"</button></div>";
  h+='<p class="qf-note">'+esc(QF_T.note[L])+"</p>";
  return h;
 }
@@ -792,27 +824,58 @@ function wireForm(form,prefix){
    });
   }
  });
- form.addEventListener("submit",function(e){
-  e.preventDefault();
+ function payloadOf(d,L){
+  var p={_subject:"Cotización desde syluxllc.com — "+d.nombre,_template:"table",_captcha:"false",
+    Nombre:d.nombre,Negocio:d.negocio,Telefono:d.telefono,Correo:d.correo,Ciudad:d.ciudad,
+    Servicio:d.servicio.join(", "),Tiene_web:d.tieneweb,Presupuesto:d.presupuesto,
+    Contacto_preferido:d.contacto,Horario:d.horario,Mensaje:d.mensaje,Como_supo:d.supo,
+    Idioma:L,Pagina:location.pathname};
+  if(d.correo)p._replyto=d.correo;
+  return p;
+ }
+ function sendMail(d,L){
+  return fetch("https://formsubmit.co/ajax/yilbert@syluxllc.com",{method:"POST",keepalive:true,
+    headers:{"Content-Type":"application/json","Accept":"application/json"},
+    body:JSON.stringify(payloadOf(d,L))}).then(function(r){
+     if(!r.ok)throw new Error("http "+r.status);
+     return r.json().catch(function(){return {};});
+    }).then(function(j){
+     if(j&&(j.success===false||j.success==="false"))throw new Error("service");
+     return j;
+    });
+ }
+ function handle(channel){
   var L=qfLang(),d=collect(form,prefix);
   var err=form.querySelector(".qf-err"),ok=form.querySelector(".qf-ok");
   err.style.display="none"; ok.style.display="none";
   if(!d.nombre||!d.telefono){err.textContent=QF_T.errReq[L];err.style.display="block";qfReveal(err);return;}
   if(d.correo&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.correo)){err.textContent=QF_T.errMail[L];err.style.display="block";qfReveal(err);return;}
   var msg=buildMessage(d,L);
-  /* Copia por correo (mismo servicio ya usado en el formulario de contacto) */
-  try{
-   var payload={_subject:"Cotización desde syluxllc.com — "+d.nombre,_template:"table",_captcha:"false",
-     Nombre:d.nombre,Negocio:d.negocio,Telefono:d.telefono,Correo:d.correo,Ciudad:d.ciudad,
-     Servicio:d.servicio.join(", "),Tiene_web:d.tieneweb,Presupuesto:d.presupuesto,
-     Contacto_preferido:d.contacto,Horario:d.horario,Mensaje:d.mensaje,Como_supo:d.supo,
-     Idioma:L,Pagina:location.pathname};
-   fetch("https://formsubmit.co/ajax/yilbert@syluxllc.com",{method:"POST",keepalive:true,
-     headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)}).catch(function(){});
-  }catch(ex){}
-  window.open("https://wa.me/"+QF_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
-  ok.textContent=QF_T.ok[L]; ok.style.display="block";
-  qfReveal(ok);
+  if(channel==="wa"){
+   /* Copia por correo de respaldo, como antes; el canal elegido es WhatsApp */
+   sendMail(d,L).catch(function(){});
+   window.open("https://wa.me/"+QF_WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+   ok.textContent=QF_T.ok[L]; ok.style.display="block"; qfReveal(ok);
+   return;
+  }
+  /* Correo con un solo clic, sin salir de la página */
+  var btns=form.querySelectorAll(".qf-send"),mailBtn=form.querySelector(".qf-send-mail");
+  var label=mailBtn?mailBtn.textContent:"";
+  btns.forEach(function(b){b.disabled=true;});
+  if(mailBtn)mailBtn.textContent=QF_T.sending[L];
+  sendMail(d,L).then(function(){
+   ok.textContent=QF_T.okMail[L]; ok.style.display="block"; qfReveal(ok);
+  }).catch(function(){
+   err.textContent=QF_T.errSend[L]; err.style.display="block"; qfReveal(err);
+  }).then(function(){
+   btns.forEach(function(b){b.disabled=false;});
+   if(mailBtn)mailBtn.textContent=label;
+  });
+ }
+ form.addEventListener("submit",function(e){e.preventDefault();handle("mail");});
+ form.addEventListener("click",function(e){
+  var b=e.target.closest?e.target.closest('[data-qf-channel="wa"]'):null;
+  if(b){e.preventDefault();handle("wa");}
  });
 }
 /* Formulario completo al final de la página, antes del footer */
